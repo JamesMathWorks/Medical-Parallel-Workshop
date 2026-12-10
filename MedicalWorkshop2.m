@@ -1,4 +1,5 @@
-%[text] ### Blocked Image Processing
+%[text] ## Blocked Image Processing
+%[text] ### Downloading Data
 %[text] 우선은 큰 영상을 하나 다운로드해서 가져와 보겠습니다. 
 zipFile = matlab.internal.examples.downloadSupportFile( ...
     "image","data/camelyon17/tumor_091.zip");
@@ -7,6 +8,7 @@ unzip(zipFile,filepath)
 
 fileName = fullfile(filepath,"tumor_091.tif");
 %%
+%[text] ### Creating Blocked Images
 %[text] Pyramidal TIFF, multi-resolution pyramid 생성.
 %load big microscopic image
 bim = blockedImage(fileName);
@@ -23,10 +25,14 @@ bim = blockedImage(fileName);
 %[text] blockedImage를 사용하여 여러 level을 생성하고, 필요한 resolution만 불러 오겠습니다.
 %create 3 step smaller resolution 
 %blocked image (big microscopic image), level 1,2,3
+%%
+%[text] ### Applying Functions to Blocked Images
 %[text] 시각화 말고도 컴퓨팅 자원이 많이드는 영상 데이터처리를 하고, 결과물을 볼수 있다는게 좋습니다.
 %tic
 %apply(bim,)
 %toc
+%%
+%[text] ### Parallel Computing with Olaf
 %[text] 아주 간단한 영상 처리인데도 시간이 많이 걸렸죠? 그렇기에 더 복잡한 변형을 하려면, 병렬처리가 필요합니다. AWS? olaf? Cluster에 연결하여 다시해 보겠습니다 (이건 추후 반영).
 %tic
 %apply(bim, parallel computing, more difficult processing)
