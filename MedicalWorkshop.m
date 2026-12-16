@@ -48,11 +48,26 @@ processBlock = @(bs) edge(im2gray(bs.Data),"Canny",[],2);
 %     Y = edge(im2gray(bs.Data),"Canny",[],2);
 % end
 
+
 tic;
 bimProcessed = apply(bimSmall,processBlock);
-%bimProcessed = apply(bimSmall,@processBlock,BorderSize=[8 8]);
+%bimProcessed = apply(bimSmall,@processBlock);
+
 toc;
-imageshow(bimProcessed);
+%%
+%[text] #### Using Apply with GPU (if GPU available)
+%[text] 이번에는 GPU를 사용해 블록을 처리해 보겠습니다.
+%[text] GPU를 사용하려면 `gpuArray`로 이미지 데이터를 CPU 메모리에서 GPU 메모리로 전송해야 합니다. 이후 GPU에서 Sobel 방식으로 경계를 검출하고, `gather`를 사용해 처리 결과를 다시 CPU 메모리로 가져옵니다. 여기서는 GPU에서 지원되는 Sobel 방식을 사용합니다. `UseParallel=true`는 여러 블록을 병렬 워커에서 처리하도록 설정하는 옵션이며, GPU 내부의 병렬 연산과는 구분됩니다. 다만 GPU를 사용하거나 병렬 처리를 한다고 항상 빨라지는 것은 아닙니다. GPU와 CPU 사이의 데이터 전송, 병렬 워커에 작업을 분배하는 과정에서도 시간이 소요되기 때문입니다. 특히 이미지가 작거나 블록별 연산량이 적으면 이러한 추가 비용 때문에 오히려 CPU에서 순차적으로 처리하는 것보다 느려질 수도 있습니다.
+% GPU require gatehr and gpuArray
+processBlockGPU = @(bs) gather(edge(gpuArray(im2gray(bs.Data)), "Sobel")); %for using GPU
+% Single-GPU
+tic;
+bimProcessed = apply(bimSmall,processBlockGPU); 
+toc;
+% Multi-GPU
+tic;
+bimProcessed = apply(bimSmall,processBlockGPU,UseParallel=true,OutputLocation=tempname('./'));
+toc;
 %%
 %[text] ### Parallel Computing on Larger Image
 %[text] 세 가지 방식은 데이터 위치와 PC의 메모리 여유에 따라 선택하는 방법입니다. Option 1은 PC에 전체 블록을 준비해 전송하고, Option 2는 PC에서 배치 단위로 읽어 전송하며, Option 3은 서버에 둔 데이터를 서버에서 읽고 처리합니다. 번호가 커질수록 항상 빨라지는 것은 아닙니다.
