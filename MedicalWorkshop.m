@@ -147,7 +147,7 @@ localFile = fullfile(pwd, "bimSmall.tif");
 
 % 파일 업로드
 cd(s, remoteFolder)
-uploadedFiles = mput(s, localFile);
+%uploadedFiles = mput(s, localFile);
 
 % 서버 폴더 확인
 dir(s, remoteFolder)
@@ -219,7 +219,7 @@ end
 remotePath = remoteFolder + "/bimProcessed.tif";
 tic;
 % AWS → 로컬 다운로드
-downloadedFiles = mget(s, remotePath, pwd);
+%downloadedFiles = mget(s, remotePath, pwd);
 toc;
 % SFTP 연결 종료
 close(s);
