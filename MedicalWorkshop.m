@@ -151,6 +151,8 @@ uploadedFiles = mput(s, localFile);
 
 % 서버 폴더 확인
 dir(s, remoteFolder) %[output:83b05f00]
+% cd 복귀
+cd(s,"/");
 %%
 %[text] #### Cluster에 batch 할당하기
 %[text] `parcluster`는 저장된 클러스터 프로파일의 설정을 가져옵니다. 아래의 "MATLAB Parallel Server"는 이 실습에서 사용하는 프로파일 이름입니다. `batch`는 서버에 함수를 제출하며, 입력 인수와 필요한 코드가 작업에 전달됩니다. `Pool=3`은 병렬 계산용 워커 3개를 요청하며, 함수를 실행하는 워커 1개를 더해 총 4개의 워커가 필요합니다.
