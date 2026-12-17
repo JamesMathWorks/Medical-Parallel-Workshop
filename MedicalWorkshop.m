@@ -142,7 +142,8 @@ remoteFolder = "/shared/persisted";
 localFile = fullfile(pwd, "bimSmall.tif");
 
 % 파일 업로드
-%uploadedFiles = mput(s, localFile, remoteFolder);
+% cd(s, remoteFolder)
+%uploadedFiles = mput(s, localFile);
 
 % 서버 폴더 확인
 dir(s, remoteFolder)
